@@ -58,7 +58,7 @@ function render(data){
   let gap="Không tìm thấy đề cử trong danh sách API.";
   if(t&&x.rank>1){const above=x.rows[x.rank-2];gap=`Cần thêm ${fmt(Number(above.voteCount||0)-Number(t.voteCount||0)+1)} vote để vượt ${esc(above.finalCandidate?.name||"đề cử phía trên")}.`;}
   else if(t)gap="Đang dẫn đầu hạng mục.";
-  return `<article class="card"><div class="kicker">${esc(x.title)}</div><div class="target">${esc(x.target)}</div><div class="votes">${votes}</div><div class="rank">Hạng ${x.rank??"—"} / ${x.total}</div><div class="gap">${gap}</div></article>`;
+  return `<article class="card"><div class="kicker">${esc(x.title)}</div><div class="target">${esc(t?.finalCandidate?.name || "Chưa có dữ liệu")}</div><div class="votes">${votes}</div><div class="rank">Hạng ${x.rank??"—"} / ${x.total}</div><div class="gap">${gap}</div></article>`;
  }).join("");
  document.getElementById("sections").innerHTML=data.map(x=>{
   const top=x.rows.slice(0,3);
